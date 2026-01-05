@@ -55,14 +55,14 @@ When updating this, also update:
 - .github/workflows/rust.yml
 -->
 
-The current MSRV (minimum supported rust version) is 1.83.
+The current MSRV (minimum supported Rust version) is 1.88.
 
 ## Getting started
 
 Add the following to your `Cargo.toml` file:
 
 ```toml
-uniswap-v3-sdk = { version = "4.3.0", features = ["extensions", "std"] }
+uniswap-v3-sdk = { version = "6.0.0", features = ["extensions", "std"] }
 ```
 
 ### Usage
@@ -143,7 +143,7 @@ To run a specific benchmark, use `cargo bench --bench <bench_name>`.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](https://github.com/shuhuiluo/uniswap-v3-sdk-rs/blob/master/LICENSE).
 
 ## Acknowledgements
 

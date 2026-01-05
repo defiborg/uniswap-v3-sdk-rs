@@ -3,7 +3,7 @@
 
 use crate::prelude::*;
 use alloy::{
-    eips::{BlockId, BlockNumberOrTag},
+    eips::BlockId,
     network::{Ethereum, Network},
     providers::Provider,
     sol,
@@ -38,7 +38,7 @@ where
     P: Provider<N>,
     I: TickIndex,
 {
-    pub pool: IUniswapV3PoolState::IUniswapV3PoolStateInstance<(), P, N>,
+    pub pool: IUniswapV3PoolState::IUniswapV3PoolStateInstance<P, N>,
     pub block_id: Option<BlockId>,
     _tick_index: core::marker::PhantomData<I>,
     _network: core::marker::PhantomData<N>,
@@ -77,16 +77,14 @@ where
 
     #[inline]
     async fn get_word(&self, index: Self::Index) -> Result<U256, Error> {
-        let block_id = self
-            .block_id
-            .unwrap_or(BlockId::Number(BlockNumberOrTag::Latest));
+        let block_id = self.block_id.unwrap_or(BlockId::latest());
         let word = self
             .pool
             .tickBitmap(index.to_i24().as_i16())
             .block(block_id)
             .call()
             .await?;
-        Ok(U256::from(word._0))
+        Ok(U256::from(word))
     }
 }
 
@@ -100,9 +98,7 @@ where
 
     #[inline]
     async fn get_tick(&self, index: Self::Index) -> Result<Tick<Self::Index>, Error> {
-        let block_id = self
-            .block_id
-            .unwrap_or(BlockId::Number(BlockNumberOrTag::Latest));
+        let block_id = self.block_id.unwrap_or(BlockId::latest());
         let tick = self
             .pool
             .ticks(index.to_i24())
